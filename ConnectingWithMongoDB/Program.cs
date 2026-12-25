@@ -46,7 +46,7 @@ app.UseOpenApiUi(config =>
     config.OpenApiSpecPath = "/openapi/v1.json";
 });
 
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
