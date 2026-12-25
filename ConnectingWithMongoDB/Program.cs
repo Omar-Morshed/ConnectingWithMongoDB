@@ -41,6 +41,7 @@ if (app.Environment.IsDevelopment())
         config.OpenApiSpecPath = "/openapi/v1.json";
     });
 }
+app.MapOpenApi();
 
 app.UseHttpsRedirection();
 
