@@ -29,18 +29,22 @@ builder.Services.AddSingleton<IMongoDatabase>(sp =>
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
-
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+/* if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.UseOpenApiUi(config =>
     {
         config.OpenApiSpecPath = "/openapi/v1.json";
     });
-}
+} */
+app.MapOpenApi();
+app.UseOpenApiUi(config =>
+{
+    config.OpenApiSpecPath = "/openapi/v1.json";
+});
 
 app.UseHttpsRedirection();
 
