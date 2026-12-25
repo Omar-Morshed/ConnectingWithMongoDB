@@ -10,5 +10,6 @@
     <PackageReference Include="Microsoft.Extensions.Options" />
     <PackageReference Include="MongoDB.Driver" />
     <PackageReference Include="OpenApiUi" />
+    <PackageReference Include="Scalar.AspNetCore" />
   </ItemGroup>
 </Project>

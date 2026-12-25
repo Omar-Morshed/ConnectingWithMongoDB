@@ -3,6 +3,7 @@ using ConnectingWithMongoDB.Models;
 using ConnectingWithMongoDB.Options;
 using MongoDB.Driver;
 using OpenApiUi;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -41,6 +42,7 @@ var app = builder.Build();
     });
 } */
 app.MapOpenApi();
+app.MapScalarApiReference();
 app.UseOpenApiUi(config =>
 {
     config.OpenApiSpecPath = "/openapi/v1.json";
@@ -64,6 +66,8 @@ app.MapPost("/products", async (IMongoDatabase db, Product product) =>
     await collection.InsertOneAsync(product);
     return Results.Created($"/products/{product.Id}", product);
 }); */
+
+app.MapGet("/", () => Results.Redirect("/scalar/v1"));
 
 app.MapControllers();
 
