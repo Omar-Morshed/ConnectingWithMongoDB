@@ -16,6 +16,16 @@ builder.Services.AddOpenApi();
 /* builder.Services.AddOptions<MongoDbOptions>()
     .BindConfiguration("MongoDbSettings"); */
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
 // تسجيل MongoDB كـ Singleton
 builder.Services.AddSingleton<IMongoDatabase>(sp =>
 {
@@ -49,7 +59,7 @@ app.UseOpenApiUi(config =>
 });
 
 // app.UseHttpsRedirection();
-
+app.UseCors("AllowAll");
 app.UseAuthorization();
 
 /* // Endpoints سريعة للتجربة
