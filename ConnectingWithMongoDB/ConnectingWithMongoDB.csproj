@@ -6,6 +6,7 @@
     <UserSecretsId>7eeb14ec-2ad4-40e2-987d-9863ae214eb2</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Mapster" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
     <PackageReference Include="Microsoft.Extensions.Options" />
     <PackageReference Include="MongoDB.Driver" />

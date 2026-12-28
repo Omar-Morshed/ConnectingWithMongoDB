@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using ConnectingWithMongoDB.DTOs;
 using ConnectingWithMongoDB.Implementations;
 using ConnectingWithMongoDB.Models;
+using Mapster;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
@@ -49,13 +50,10 @@ public class ProductController(IUnitOfWork _uow) : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(string id, ProductDto productDto, CancellationToken cancellationToken)
     {
-        //! BAD LOGIC !!, makes a new id !!!!!!!!!!!
-        var product = new Product
-        {
-            Name = productDto.Name,
-            Price = productDto.Price
-        };
-        var updated = await _uow.ProductRepository.UpdateAsync(id, product, cancellationToken);
+        var newProduct = productDto.Adapt<Product>();
+        newProduct.Id = id;
+
+        var updated = await _uow.ProductRepository.UpdateAsync(id, newProduct, cancellationToken);
         if (!updated)
             return NotFound();
         return NoContent();
